@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#18324b">
+<title>Grange Motors | Vehicle Finance Application</title>
+<style>
+:root{--navy:#18324b;--blue:#2e6f95;--pale:#eef4f8;--ink:#1f2933;--muted:#5b6570;--line:#c8d2da}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:24px 18px}
+.head{max-width:820px;margin:auto}.brand{font-weight:800;font-size:clamp(22px,5vw,30px);letter-spacing:.04em}.sub{opacity:.85;font-size:13px;letter-spacing:.12em}
+main{max-width:820px;margin:22px auto;padding:0 14px 40px}
+.intro,.panel,.notice{background:#fff;border:1px solid #e1e7eb;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 3px 14px rgba(24,50,75,.05)}
+h1{font-size:22px;margin:0 0 8px;color:var(--navy)}h2{font-size:16px;margin:0 0 16px;color:var(--navy);text-transform:uppercase;letter-spacing:.04em}
+p{margin:7px 0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-size:13px;font-weight:650;color:#354454;margin-bottom:5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+textarea{min-height:84px;resize:vertical}.full{grid-column:1/-1}
+.choice{display:flex;flex-wrap:wrap;gap:14px}.choice label,.consent label{display:flex;align-items:flex-start;gap:8px;font-weight:500;font-size:14px}.choice input,.consent input{width:auto;margin-top:3px}
+small{font-size:12px;color:var(--muted)}
+button{border:0;border-radius:9px;padding:13px 17px;font-weight:700;font-size:15px;cursor:pointer}
+.primary{background:var(--blue);color:#fff}.secondary{background:var(--pale);color:var(--navy);border:1px solid #d5e0e8}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.notice{background:#fff9e9;border-color:#f0dfae}
+.status{margin-top:12px;padding:12px;border-radius:8px;background:var(--pale);color:var(--navy);font-size:14px;display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 0 25px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.intro,.panel,.notice{padding:16px}main{margin-top:14px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand">GRANGE MOTORS</div><div class="sub">VEHICLE FINANCE APPLICATION</div></div></header>
+<main>
+<section class="intro">
+<h1>Start your vehicle finance enquiry</h1>
+<p>Please complete the details below as accurately as possible. This is an initial enquiry only, not a credit agreement, finance offer or guarantee of approval. Fields marked * are required.</p>
+<p>When finished, create your PDF and share it with Grange Motors by WhatsApp or email.</p>
+</section>
+<form id="application">
+<section class="panel">
+<h2>1. Applicant details</h2><div class="grid">
+<div><label for="name">Full name *</label><input id="name" name="Full name" required autocomplete="name"></div>
+<div><label for="dob">Date of birth *</label><input id="dob" name="Date of birth" type="date" required></div>
+<div><label for="mobile">Mobile number *</label><input id="mobile" name="Mobile number" type="tel" required autocomplete="tel"></div>
+<div><label for="email">Email address *</label><input id="email" name="Email address" type="email" required autocomplete="email"></div>
+<div class="full"><label for="address">Current home address *</label><input id="address" name="Current home address" required autocomplete="street-address"></div>
+<div><label for="eircode">Eircode</label><input id="eircode" name="Eircode" autocomplete="postal-code"></div>
+<div><label for="timeaddress">Time at current address</label><input id="timeaddress" name="Time at current address"></div>
+<div><label for="living">Living status</label><select id="living" name="Living status"><option value="">Please select</option><option>Owner</option><option>Renting</option><option>Living with family</option><option>Other</option></select></div>
+<div><label for="dependants">Number of financial dependants</label><input id="dependants" name="Financial dependants" type="number" min="0"></div>
+<div class="full"><label for="previous">Previous address (if at current address less than 3 years)</label><input id="previous" name="Previous address"></div>
+</div></section>
+<section class="panel">
+<h2>2. Employment and income</h2><div class="grid">
+<div><label for="employment">Employment status *</label><select id="employment" name="Employment status" required><option value="">Please select</option><option>Full-time employed</option><option>Part-time employed</option><option>Self-employed</option><option>Contract</option><option>Retired</option><option>Other</option></select></div>
+<div><label for="occupation">Occupation / job title</label><input id="occupation" name="Occupation"></div>
+<div><label for="employer">Employer / business name</label><input id="employer" name="Employer"></div>
+<div><label for="jobtime">Time in current employment</label><input id="jobtime" name="Time in employment"></div>
+<div><label for="netincome">Approx. monthly net income (€) *</label><input id="netincome" name="Monthly net income" type="number" min="0" step="0.01" required></div>
+<div><label for="otherincome">Other regular monthly income (€)</label><input id="otherincome" name="Other monthly income" type="number" min="0" step="0.01"></div>
+<div class="full"><label for="incomesource">Other income source (if applicable)</label><input id="incomesource" name="Other income source"></div>
+</div></section>
+<section class="panel">
+<h2>3. Vehicle and finance request</h2><div class="grid">
+<div><label for="make">Vehicle make *</label><input id="make" name="Vehicle make" required></div>
+<div><label for="model">Model / trim *</label><input id="model" name="Vehicle model" required></div>
+<div><label for="year">Year</label><input id="year" name="Vehicle year"></div>
+<div><label for="reg">Registration (if known)</label><input id="reg" name="Registration"></div>
+<div><label for="mileage">Mileage (if known)</label><input id="mileage" name="Mileage"></div>
+<div><label for="fuel">Fuel type</label><select id="fuel" name="Fuel type"><option value="">Please select</option><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Plug-in hybrid</option><option>Electric</option><option>Other</option></select></div>
+<div><label for="price">Vehicle price (€)</label><input id="price" name="Vehicle price" type="number" min="0" step="0.01"></div>
+<div><label for="deposit">Deposit / part exchange (€)</label><input id="deposit" name="Deposit or part exchange" type="number" min="0" step="0.01"></div>
+<div><label for="amount">Approx. finance required (€)</label><input id="amount" name="Finance required" type="number" min="0" step="0.01"></div>
+<div><label for="term">Preferred term (months)</label><input id="term" name="Preferred term" type="number" min="1"></div>
+<div><label for="budget">Preferred monthly payment (€)</label><input id="budget" name="Monthly payment budget" type="number" min="0" step="0.01"></div>
+<div><label for="tradein">Part exchange vehicle</label><input id="tradein" name="Part exchange vehicle"></div>
+<div class="full"><label>Preferred finance type</label><div class="choice">
+<label><input type="radio" name="Preferred finance type" value="Hire Purchase (HP)"> Hire Purchase (HP)</label>
+<label><input type="radio" name="Preferred finance type" value="Personal Contract Plan (PCP)"> Personal Contract Plan (PCP)</label>
+<label><input type="radio" name="Preferred finance type" value="Unsure / other"> Unsure / other</label></div></div>
+</div></section>
+<section class="panel">
+<h2>4. Monthly commitments</h2><div class="grid">
+<div><label for="rent">Monthly rent / mortgage (€)</label><input id="rent" name="Monthly rent or mortgage" type="number" min="0" step="0.01"></div>
+<div><label for="loans">Existing loan / finance payments (€)</label><input id="loans" name="Existing loan payments" type="number" min="0" step="0.01"></div>
+<div><label for="cards">Credit card / overdraft repayments (€)</label><input id="cards" name="Credit card repayments" type="number" min="0" step="0.01"></div>
+<div><label for="othercommit">Other regular commitments (€)</label><input id="othercommit" name="Other commitments" type="number" min="0" step="0.01"></div>
+<div class="full"><label for="notes">Anything else relevant to your enquiry (optional)</label><textarea id="notes" name="Additional information"></textarea></div>
+</div></section>
+<section class="panel">
+<h2>5. Declaration and privacy</h2>
+<p>I confirm that the information I have provided is true, accurate and complete to the best of my knowledge. I understand this is an initial enquiry only and that any finance application is subject to the finance provider's assessment and separate terms, checks and documentation.</p>
+<div class="consent">
+<label><input type="checkbox" id="accurate" required> I confirm the declaration above. *</label><br>
+<label><input type="checkbox" id="phoneok"> I agree to be contacted by phone about this enquiry.</label><br>
+<label><input type="checkbox" id="emailok"> I agree to be contacted by email about this enquiry.</label><br>
+<label><input type="checkbox" id="shareok" required> I understand my details may be shared with the proposed finance provider to assess this enquiry, as explained in the business privacy notice. *</label>
+</div>
+<p><label for="privacyurl">Grange Motors privacy notice link</label><input id="privacyurl" name="Privacy notice link" type="url" placeholder="Business must insert its privacy notice URL before publishing"></p>
+<div class="grid">
+<div><label for="sign">Type your full name as electronic acknowledgement *</label><input id="sign" name="Typed electronic acknowledgement" required></div>
+<div><label for="signdate">Date *</label><input id="signdate" name="Date signed" type="date" required></div>
+</div>
+</section>
+<section class="notice">
+<strong>Important privacy note</strong>
+<p>Do not enter your PPS number, bank card details, online banking passwords, one-time passcodes or upload identity documents or bank statements here. If the finance provider needs supporting documents, it should request them through its secure process. Grange Motors must add and review its own privacy notice before sharing this form with customers.</p>
+</section>
+<div class="panel">
+<h2>6. Create and return your application</h2>
+<p>After creating the PDF, use your phone's share menu to choose WhatsApp or Email. Select Grange Motors as the recipient and attach/send the PDF.</p>
+<div class="actions">
+<button class="primary" type="submit">Create my PDF</button>
+<button class="secondary" type="button" id="share" disabled>Share PDF</button>
+<button class="secondary" type="button" id="download" disabled>Download PDF</button>
+</div>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+</div>
+</form>
+<footer>Grange Motors · Vehicle finance enquiry form · This form does not constitute a credit agreement or finance approval.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+let pdfBlob=null, pdfFile=null;
+const form=document.getElementById('application'), statusBox=document.getElementById('status');
+function status(msg){statusBox.style.display='block';statusBox.textContent=msg;}
+function valueOf(el){if(el.type==='checkbox')return el.checked?'Yes':'No';if(el.type==='radio')return el.checked?el.value:null;return el.value.trim();}
+function makePDF(){
+ const {jsPDF}=window.jspdf; const doc=new jsPDF({unit:'mm',format:'a4'});
+ const margin=15, maxW=180; let y=17;
+ doc.setFillColor(24,50,75);doc.rect(0,0,210,29,'F');
+ doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(17);doc.text('GRANGE MOTORS',margin,13);
+ doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('VEHICLE FINANCE APPLICATION',margin,21);
+ y=39;doc.setTextColor(24,50,75);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('CUSTOMER APPLICATION DETAILS',margin,y);y+=8;
+ doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(40,50,60);
+ const elements=[...form.elements].filter(e=>e.name && !['submit'].includes(e.type));
+ const seenRadio=new Set();
+ for(const el of elements){
+   if(el.type==='radio'){if(seenRadio.has(el.name))continue;seenRadio.add(el.name);const chosen=elements.find(x=>x.type==='radio'&&x.name===el.name&&x.checked);if(!chosen)continue;}
+   if(el.type==='button'||el.type==='submit')continue;
+   let val=valueOf(el);if(val===null||val==='')continue;
+   let label=el.name||el.id;
+   const line=doc.splitTextToSize(label+': '+val,maxW);
+   const h=line.length*4.5+2;
+   if(y+h>280){doc.addPage();y=18;}
+   doc.text(line,margin,y);y+=h;
+ }
+ if(y+18>280){doc.addPage();y=18;}
+ doc.setDrawColor(180,195,207);doc.line(margin,y,195,y);y+=7;
+ doc.setFontSize(8);doc.setTextColor(90,100,110);
+ doc.text('This is an initial finance enquiry only. It is not a credit agreement, offer of finance or guarantee of approval.',margin,y,{maxWidth:maxW});
+ doc.text('Generated by the customer for return to Grange Motors.',margin,y+8);
+ return doc.output('blob');
+}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!form.reportValidity())return;
+ if(!window.jspdf){status('PDF generator could not load. Please check your internet connection and try again.');return;}
+ try{
+  pdfBlob=makePDF();pdfFile=new File([pdfBlob],'Grange-Motors-Finance-Application.pdf',{type:'application/pdf'});
+  document.getElementById('share').disabled=false;document.getElementById('download').disabled=false;
+  status('Your PDF is ready. Tap “Share PDF” and choose WhatsApp or Email, or download it and attach it yourself.');
+ }catch(err){status('Sorry, the PDF could not be created. Please try again.');}
+});
+document.getElementById('download').addEventListener('click',()=>{
+ if(!pdfBlob)return;const url=URL.createObjectURL(pdfBlob);const a=document.createElement('a');a.href=url;a.download='Grange-Motors-Finance-Application.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+});
+document.getElementById('share').addEventListener('click',async()=>{
+ if(!pdfFile)return;
+ try{
+  if(navigator.canShare && navigator.canShare({files:[pdfFile]})){await navigator.share({files:[pdfFile],title:'Grange Motors Finance Application',text:'Completed vehicle finance application for Grange Motors.'});}
+  else {status('Your browser cannot attach files directly to the share menu. Download the PDF, then attach it in WhatsApp or email to colin@grangemotorsltd.ie. WhatsApp: +353 87 754 9897.');}
+ }catch(err){if(err.name!=='AbortError')status('Sharing was unavailable. Please download the PDF and attach it manually to WhatsApp or email.');}
+});
+document.getElementById('signdate').value=new Date().toISOString().slice(0,10);
+</script>
+</body></html>
